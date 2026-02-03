@@ -1,44 +1,23 @@
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { deleteEmployee } from "../../features/employees/employeeSlice";
+
+const DEFAULT_AVATAR =
+  "https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff";
 
 const Employees = () => {
   const navigate = useNavigate();
-  const [employees, setEmployees] = useState([]);
+  const dispatch = useDispatch();
 
-  useEffect(() => {
-    const dummy = [
-      {
-        employeeId: "EMP001",
-        name: "Avesh Malek",
-        department: "IT",
-        designation: "Developer",
-        status: "Active",
-        profilePic: "https://via.placeholder.com/40",
-      },
-      {
-        employeeId: "EMP002",
-        name: "Rahul Sharma",
-        department: "HR",
-        designation: "HR Manager",
-        status: "Active",
-        profilePic: "https://via.placeholder.com/40",
-      },
-      {
-        employeeId: "EMP003",
-        name: "Priya Singh",
-        department: "IT",
-        designation: "Developer",
-        status: "Inactive",
-        profilePic: "https://via.placeholder.com/40",
-      },
-    ];
+  const employees = useSelector((state) => state.employees.list);
 
-    setEmployees(dummy);
-    localStorage.setItem("employees", JSON.stringify(dummy));
-  }, []);
+  const handleView = (id) => navigate(`/admin/employee/${id}`);
+  const handleEdit = (id) => navigate(`/admin/employees/edit/${id}`);
 
-  const handleView = (id) => {
-    navigate(`/admin/employee/${id}`);
+  const handleDelete = (id) => {
+    if (window.confirm("Are you sure you want to delete this employee?")) {
+      dispatch(deleteEmployee(id));
+    }
   };
 
   return (
@@ -50,7 +29,7 @@ const Employees = () => {
           <table className="table table-bordered table-hover align-middle text-center">
             <thead className="table-light">
               <tr>
-                <th>Employee ID</th>
+                <th>ID</th>
                 <th>Name</th>
                 <th>Department</th>
                 <th>Designation</th>
@@ -61,48 +40,74 @@ const Employees = () => {
 
             <tbody>
               {employees.map((emp) => (
-                <tr key={emp.employeeId}>
-                  <td>{emp.employeeId}</td>
+                <tr key={emp.id}>
+                  <td>{emp.id}</td>
+
                   <td
                     className="text-start d-flex align-items-center"
                     style={{ cursor: "pointer" }}
-                    onClick={() => handleView(emp.employeeId)}
+                    onClick={() => handleView(emp.id)}
                   >
                     <img
-                      src={emp.profilePic}
-                      alt={emp.name}
+                      src={DEFAULT_AVATAR}
+                      alt="profile"
                       className="rounded-circle me-2"
-                      style={{ width: "40px", height: "40px", objectFit: "cover" }}
+                      style={{
+                        width: "40px",
+                        height: "40px",
+                        objectFit: "cover",
+                      }}
                     />
                     {emp.name}
                   </td>
+
                   <td>{emp.department}</td>
                   <td>{emp.designation}</td>
+
                   <td>
                     <span
                       className={`badge ${
-                        emp.status === "Active" ? "bg-success" : "bg-danger"
+                        emp.status === "Active"
+                          ? "bg-success"
+                          : "bg-danger"
                       }`}
                     >
                       {emp.status}
                     </span>
                   </td>
+
                   <td>
                     <button
                       className="btn btn-sm btn-outline-info me-1"
-                      onClick={() => handleView(emp.employeeId)}
+                      onClick={() => handleView(emp.id)}
                     >
                       View
                     </button>
-                    <button className="btn btn-sm btn-outline-primary me-1">
+
+                    <button
+                      className="btn btn-sm btn-outline-primary me-1"
+                      onClick={() => handleEdit(emp.id)}
+                    >
                       Edit
                     </button>
-                    <button className="btn btn-sm btn-outline-danger">
+
+                    <button
+                      className="btn btn-sm btn-outline-danger"
+                      onClick={() => handleDelete(emp.id)}
+                    >
                       Delete
                     </button>
                   </td>
                 </tr>
               ))}
+
+              {employees.length === 0 && (
+                <tr>
+                  <td colSpan="6" className="text-muted">
+                    No employees found
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>

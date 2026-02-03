@@ -3,6 +3,37 @@ const Attendance = () => {
     <div>
       <h3 className="mb-4 fw-bold">My Attendance</h3>
 
+      {/* Today Attendance */}
+      <div className="card shadow-sm mb-4">
+        <div className="card-body text-center">
+          <h5 className="fw-bold mb-3">Today's Attendance</h5>
+
+          <div className="row mb-3">
+            <div className="col-md-3">
+              <p className="text-muted mb-1">Date</p>
+              <h6>04 Feb 2024</h6>
+            </div>
+
+            <div className="col-md-3">
+              <p className="text-muted mb-1">Check In</p>
+              <h6 className="text-success">09:12 AM</h6>
+            </div>
+
+            <div className="col-md-3">
+              <p className="text-muted mb-1">Check Out</p>
+              <h6 className="text-warning">Auto (06:00 PM)</h6>
+            </div>
+
+            <div className="col-md-3">
+              <p className="text-muted mb-1">Status</p>
+              <span className="badge bg-success">Present</span>
+            </div>
+          </div>
+
+          <button className="btn btn-primary">Check In</button>
+        </div>
+      </div>
+
       {/* Filter Section */}
       <div className="card shadow-sm mb-4">
         <div className="card-body">
@@ -22,9 +53,7 @@ const Attendance = () => {
             </div>
 
             <div className="col-md-4">
-              <button className="btn btn-primary w-100">
-                Filter
-              </button>
+              <button className="btn btn-primary w-100">Filter</button>
             </div>
           </div>
         </div>

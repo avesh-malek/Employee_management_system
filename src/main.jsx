@@ -19,7 +19,11 @@ import Profile from "./pages/employee/Profile";
 import Attendance from "./pages/employee/Attendance";
 import Leave from "./pages/employee/Leave";
 import EmployeeAnnouncements from "./pages/employee/EmployeeAnnouncements";
-import AdminHR from "./pages/admin/AdminHR";
+import EditEmployee from "./pages/admin/EditEmployee";
+
+
+import { Provider } from "react-redux";
+import store from "./features/store";
 
 const router = createBrowserRouter([
   {
@@ -39,7 +43,7 @@ const router = createBrowserRouter([
     { path: "admin/employee/:id", element: <EmployeeProfile /> },
       { path: "admin/leave-requests", element: <LeaveRequests /> },
       { path: "admin/announcements", element: <AdminAnnouncements /> },
-      { path: "admin/hr", element: <AdminHR /> },
+      {path: "admin/employees/edit/:id",  element: <EditEmployee />},
 
 
       { path: "employee/dashboard", element: <EmployeeDashboard /> },
@@ -52,5 +56,7 @@ const router = createBrowserRouter([
 ]);
 
 ReactDOM.createRoot(document.getElementById("root")).render(
+   <Provider store={store}>
   <RouterProvider router={router} />
+  </Provider>
 );

@@ -21,7 +21,7 @@ const Login = () => {
   return (
     <div className="container-fluid vh-100 d-flex justify-content-center align-items-center bg-light">
       <div className="card p-4 shadow" style={{ width: "360px" }}>
-        <h4 className="text-center mb-4">HRMS Login</h4>
+        <h4 className="text-center mb-4">EMS Login</h4>
 
         <input
           type="email"
